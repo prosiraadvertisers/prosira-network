@@ -4,13 +4,9 @@ import { useFrame } from "@react-three/fiber"
 import * as THREE from "three"
 import { useRef } from "react"
 import { INDIA_ORIGIN } from "@/data/countries"
-import { pointOnEarth } from "./globe-geometry"
+import { NETWORK_ROUTE_ALTITUDE, pointOnEarth } from "./globe-geometry"
 
-const originPosition = pointOnEarth(
-  INDIA_ORIGIN.latitude,
-  INDIA_ORIGIN.longitude,
-  0.025
-)
+const originPosition = pointOnEarth(INDIA_ORIGIN.latitude, INDIA_ORIGIN.longitude, NETWORK_ROUTE_ALTITUDE)
 const surfaceNormal = originPosition.clone().normalize()
 const surfaceOrientation = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), surfaceNormal)
 

@@ -7,6 +7,7 @@ import * as THREE from "three"
 import { tradeCountries } from "@/data/countries"
 import { CountryMarker } from "./CountryMarker"
 import { TradeRoutes } from "./TradeRoutes"
+import { INDIA_CENTERED_ROTATION_Y } from "./scene-motion"
 
 export function GlobeModel({ reducedMotion = false }: { reducedMotion?: boolean }) {
   const globe = useRef<THREE.Group>(null)
@@ -19,7 +20,7 @@ export function GlobeModel({ reducedMotion = false }: { reducedMotion?: boolean 
 
     const scroll = typeof window === "undefined" ? 0 : THREE.MathUtils.clamp(window.scrollY / Math.max(window.innerHeight * 1.25, 1), 0, 1)
     if (globe.current) {
-      globe.current.rotation.y = THREE.MathUtils.damp(globe.current.rotation.y, 1.3784 + scroll * 0.12, 0.12, delta)
+      globe.current.rotation.y = THREE.MathUtils.damp(globe.current.rotation.y, INDIA_CENTERED_ROTATION_Y + scroll * 0.12, 0.12, delta)
       globe.current.rotation.x = THREE.MathUtils.damp(globe.current.rotation.x, 0.06 + scroll * -0.13, 0.12, delta)
     }
     const camera = state.camera as THREE.PerspectiveCamera
@@ -28,7 +29,7 @@ export function GlobeModel({ reducedMotion = false }: { reducedMotion?: boolean 
     camera.updateProjectionMatrix()
   })
 
-  return <group ref={globe} rotation={[0.035, 1.3784, 0.04]}>
+  return <group ref={globe} rotation={[0.035, INDIA_CENTERED_ROTATION_Y, 0.04]}>
     <mesh>
       <sphereGeometry args={[2, 72, 72]} />
       <meshStandardMaterial map={earthTexture} roughness={0.88} metalness={0.12} emissive="#102e4d" emissiveIntensity={0.36} />

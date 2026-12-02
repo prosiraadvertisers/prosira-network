@@ -3,22 +3,18 @@
 import { Canvas } from "@react-three/fiber"
 import { Suspense, useEffect, useState } from "react"
 import { useReducedMotion } from "@/hooks/useReducedMotion"
-import { sceneMotion } from "./scene-motion"
+import { INDIA_CENTERED_ROTATION_Y, sceneMotion } from "./scene-motion"
 import { ImmersiveEarth } from "./ImmersiveEarth"
 import { ScrollSceneDriver } from "./ScrollSceneDriver"
 import { WebGLErrorBoundary } from "./WebGLErrorBoundary"
 import { INDIA_ORIGIN } from "@/data/countries"
-import { pointOnEarth } from "./globe-geometry"
+import { NETWORK_ROUTE_ALTITUDE, pointOnEarth } from "./globe-geometry"
 import { IndiaOrigin } from "./IndiaOrigin"
 import { EarthFallback } from "./EarthFallback"
 
 function GlobeLoadingPreview() {
-const indiaPosition = pointOnEarth(
-  INDIA_ORIGIN.latitude,
-  INDIA_ORIGIN.longitude,
-  0.03
-)
-  return <group rotation={[0.035, 1.3784, 0]}>
+  const indiaPosition = pointOnEarth(INDIA_ORIGIN.latitude, INDIA_ORIGIN.longitude, NETWORK_ROUTE_ALTITUDE)
+  return <group rotation={[sceneMotion.rotationX, INDIA_CENTERED_ROTATION_Y, 0]}>
     <mesh><sphereGeometry args={[2, 32, 24]} /><meshBasicMaterial color="#0756D8" transparent opacity={0.34} /></mesh>
     <mesh scale={1.012}><sphereGeometry args={[2, 24, 16]} /><meshBasicMaterial color="#38DFFF" wireframe transparent opacity={0.18} /></mesh>
     <mesh position={indiaPosition}><sphereGeometry args={[0.07, 12, 12]} /><meshBasicMaterial color="#A8EEFF" toneMapped={false} /></mesh>

@@ -6,7 +6,7 @@ import * as THREE from "three"
 import { INDIA_ORIGIN, tradeCountries } from "@/data/countries"
 import { tradeRoutes } from "@/data/trade-routes"
 import { sceneMotion } from "./scene-motion"
-import { pointOnEarth } from "./globe-geometry"
+import { NETWORK_ROUTE_ALTITUDE, pointOnEarth } from "./globe-geometry"
 import { RouteParticle } from "./RouteParticle"
 
 const INDIA_HIGHLIGHT_DURATION = 1.15
@@ -22,17 +22,8 @@ export function TradeRoutes({ reducedMotion = false }: { reducedMotion?: boolean
     const destination = tradeCountries.find((country) => country.name === route.destination)
     if (!destination) return []
 
-   const start = pointOnEarth(
-  origin.latitude,
-  origin.longitude,
-  0.025
-)
-
-const end = pointOnEarth(
-  destination.latitude,
-  destination.longitude,
-  0.025
-)
+    const start = pointOnEarth(origin.latitude, origin.longitude, NETWORK_ROUTE_ALTITUDE)
+    const end = pointOnEarth(destination.latitude, destination.longitude, NETWORK_ROUTE_ALTITUDE)
     const control = start.clone().add(end).normalize().multiplyScalar(2.52)
     const curve = new THREE.QuadraticBezierCurve3(start, control, end)
     const lineGeometry = new THREE.BufferGeometry().setFromPoints(curve.getPoints(ROUTE_SEGMENTS))
@@ -78,7 +69,7 @@ const end = pointOnEarth(
     {routes.map(({ destination, curve, line, glow, index }) => <group key={destination.name}>
       <primitive object={glow} />
       <primitive object={line} />
-      <mesh position={pointOnEarth(destination.latitude, destination.longitude, 2.035)} renderOrder={4}>
+      <mesh position={pointOnEarth(destination.latitude, destination.longitude, NETWORK_ROUTE_ALTITUDE)} renderOrder={4}>
         <sphereGeometry args={[0.035, 12, 12]} />
         <meshBasicMaterial ref={(material) => { destinationMaterials.current[index] = material }} color={destination.color} transparent opacity={0} toneMapped={false} depthTest={false} />
       </mesh>

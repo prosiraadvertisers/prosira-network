@@ -6,7 +6,11 @@ import { useRef } from "react"
 import { INDIA_ORIGIN } from "@/data/countries"
 import { pointOnEarth } from "./globe-geometry"
 
-const originPosition = pointOnEarth(INDIA_ORIGIN.latitude, INDIA_ORIGIN.longitude, 2.12)
+const originPosition = pointOnEarth(
+  INDIA_ORIGIN.latitude,
+  INDIA_ORIGIN.longitude,
+  0.025
+)
 const surfaceNormal = originPosition.clone().normalize()
 const surfaceOrientation = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), surfaceNormal)
 

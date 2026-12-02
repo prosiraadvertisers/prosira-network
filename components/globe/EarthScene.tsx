@@ -13,7 +13,11 @@ import { IndiaOrigin } from "./IndiaOrigin"
 import { EarthFallback } from "./EarthFallback"
 
 function GlobeLoadingPreview() {
-  const indiaPosition = pointOnEarth(INDIA_ORIGIN.latitude, INDIA_ORIGIN.longitude, 2.03)
+const indiaPosition = pointOnEarth(
+  INDIA_ORIGIN.latitude,
+  INDIA_ORIGIN.longitude,
+  0.03
+)
   return <group rotation={[0.035, 1.3784, 0]}>
     <mesh><sphereGeometry args={[2, 32, 24]} /><meshBasicMaterial color="#0756D8" transparent opacity={0.34} /></mesh>
     <mesh scale={1.012}><sphereGeometry args={[2, 24, 16]} /><meshBasicMaterial color="#38DFFF" wireframe transparent opacity={0.18} /></mesh>

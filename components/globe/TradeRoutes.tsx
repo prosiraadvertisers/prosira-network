@@ -22,8 +22,17 @@ export function TradeRoutes({ reducedMotion = false }: { reducedMotion?: boolean
     const destination = tradeCountries.find((country) => country.name === route.destination)
     if (!destination) return []
 
-    const start = pointOnEarth(origin.latitude, origin.longitude, 2.025)
-    const end = pointOnEarth(destination.latitude, destination.longitude, 2.025)
+   const start = pointOnEarth(
+  origin.latitude,
+  origin.longitude,
+  0.025
+)
+
+const end = pointOnEarth(
+  destination.latitude,
+  destination.longitude,
+  0.025
+)
     const control = start.clone().add(end).normalize().multiplyScalar(2.52)
     const curve = new THREE.QuadraticBezierCurve3(start, control, end)
     const lineGeometry = new THREE.BufferGeometry().setFromPoints(curve.getPoints(ROUTE_SEGMENTS))

@@ -9,7 +9,7 @@ export function GlobalNetwork() {
       <div className="network-visual network-markets" aria-label="Illustrative destinations connected to India by the animated globe">
         <span className="market-origin">INDIA <i /></span>
         <div className="market-destinations">{tradeCountries.filter((country) => country.name !== "India").map((country) => <span className="market-destination" key={country.name}>{country.name}</span>)}</div>
-        <div className="network-visual-caption"><span><i /> ILLUSTRATIVE MARKET CONTEXT</span><span>MUMBAI · 21—23 APRIL 2027</span></div>
+        <div className="network-visual-caption"><span><i /> ILLUSTRATIVE MARKET CONTEXT</span><span>MUMBAI · 15—17 DECEMBER 2027</span></div>
       </div>
     </div>
     <div className="network-principles" aria-label="DoExim network principles"><span><strong>India-first</strong><small>A clear point of origin</small></span><span><strong>Cross-industry</strong><small>Different roles, shared conversations</small></span><span><strong>Opportunity-led</strong><small>Connections without guarantees</small></span></div>

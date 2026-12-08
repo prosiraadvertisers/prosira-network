@@ -46,7 +46,7 @@ export function ExperiencePage() {
     <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">DoExim Experience</span></nav>
     <header className="editorial-hero experience-hero">
       <p className="eyebrow"><span className="eyebrow-line" /> A NEW WAY TO MEET THE WORLD</p>
-      <h1>MORE THAN AN EXHIBITION.<br /><span>A GLOBAL BUSINESS EXPERIENCE.</span></h1>
+      <h1>THE INFLUENCE OF REFERRALS<br /><span>IN BUSINESS GROWTH.</span></h1>
       <p className="editorial-lead">Discover a connected business ecosystem where exporters, manufacturers, international buyers and industry leaders meet to build meaningful business relationships and explore global opportunities.</p>
       <Link className="button-primary" href="#experience-journey">Explore the experience <ArrowDownRight size={16} aria-hidden="true" /></Link>
     </header>
@@ -70,10 +70,10 @@ export function ExperiencePage() {
       </div>
     </section>
 
-    <section className="experience-section three-day-section" aria-labelledby="three-day-heading">
+    {/* <section className="experience-section three-day-section" aria-labelledby="three-day-heading">
       <div className="section-heading-row"><div><p className="eyebrow"><span className="eyebrow-line" /> THREE DAYS, ONE JOURNEY</p><h2 id="three-day-heading">Start. Execute.<br /><span>Scale.</span></h2></div><p className="section-intro">A simple way to think about the moments a business may bring to an international trade gathering.</p></div>
       <div className="three-day-grid">{days.map((item, index) => <article className="three-day-card" key={item.day}><span className="article-index">{item.day} · 0{index + 1}</span><span className="day-theme">{item.theme}</span><h3>{item.prompt}</h3><p>{item.text}</p></article>)}</div>
-    </section>
+    </section> */}
 
     <section className="opportunity-band"><p className="eyebrow"><span className="eyebrow-line" /> OPEN THE NEXT CONVERSATION</p><h2>Opportunity begins<br />with a connection.</h2><p>Meet relevant businesses, discover products and explore international markets—without assuming what a conversation will become.</p><Link className="button-primary" href={`mailto:${contactEmail}?subject=DoExim%20Experience`}>Ask about participation <ArrowUpRight size={15} aria-hidden="true" /></Link></section>
 

@@ -3,9 +3,9 @@ export const contactEmail = "info@doeximexpo.com"
 
 export const event = {
   name: "DoExim Network 2027",
-  startDate: "2027-04-21",
-  endDate: "2027-04-23",
-  dateLabel: "21–23 April 2027",
+  startDate: "2027-12-15",
+  endDate: "2027-12-17",
+  dateLabel: "15–17 December 2027",
   venue: "Bombay Exhibition Centre",
   city: "Mumbai",
   region: "Maharashtra",

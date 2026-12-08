@@ -13,7 +13,7 @@ export function HeroSection() {
         <div className="hero-actions"><a className="button-primary" href="#about">Explore DoExim <MoveUpRight size={16} /></a><a className="button-text" href="#network">Discover our network <ArrowRight size={16} /></a></div>
       </div>
     </div>
-    <div className="hero-vision"><span className="vision-label">OUR NORTH STAR</span><span className="vision-number">20<span>30</span></span><span className="vision-caption">A VISION FOR A<br />MORE CONNECTED WORLD</span></div>
+    <div className="hero-vision"><span className="vision-label">OUR NORTH STAR</span><span className="vision-number">20<span>27</span></span><span className="vision-caption">A VISION FOR A<br />MORE CONNECTED WORLD</span></div>
     <a className="scroll-indicator" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></a>
     <div className="hero-index">01 <span>—</span> 06</div>
   </section>

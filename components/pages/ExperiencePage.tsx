@@ -33,7 +33,7 @@ const faqs = [
   ["Who should participate?", "Businesses and professionals interested in international trade, including exporters, importers, manufacturers, buyers, distributors and service providers."],
   ["How can businesses connect with buyers?", "Participants can introduce their business, share product or sourcing requirements and request a conversation through the event’s networking opportunities. Contact the organiser for current participation details."],
   ["What industries are covered?", "DoExim is positioned as a cross-industry trade experience. Confirmed sector and exhibitor details should be checked with the organiser as the event programme develops."],
-  ["How can exhibitors participate?", "Contact the DoExim team at info@doeximexpo.com to request current exhibitor information and availability."],
+  ["How can exhibitors participate?", "Contact the DoExim team at connect@prosira.in to request current exhibitor information and availability."],
   ["What networking opportunities are available?", "The experience is designed to create conversations among exporters, buyers, manufacturers, distributors and other business professionals. Specific schedules are subject to the published event programme."],
 ]
 

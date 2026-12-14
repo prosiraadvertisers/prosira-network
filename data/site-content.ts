@@ -1,5 +1,6 @@
 export const siteUrl = "https://www.doeximexpo.com"
-export const contactEmail = "info@doeximexpo.com"
+export const contactEmail = "connect@prosira.in"
+export const contactPhone = "+91 7033773003"
 
 export const event = {
   name: "DoExim Network 2027",
